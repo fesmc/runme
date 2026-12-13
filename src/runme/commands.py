@@ -405,7 +405,8 @@ def info(argv):
     _print_resolved(os.path.join(_config.RUNME_DIR, "submit_slurm"),
                     "submit template",
                     "SLURM job script template. Substitutes <QOS>, <PARTITION>, "
-                    "<WALL>, <MEM>, <JOBNAME>, <ACCOUNT>, <CMD>, etc. "
+                    "<WALL>, <JOBNAME>, <ACCOUNT>, <CMD>, etc.; memory (-m) "
+                    "is added as its own #SBATCH --mem line. "
                     "Resolves project -> ~/.config/runme/ -> packaged.")
     _print_resolved(os.path.join(_config.RUNME_DIR, "submit_slurm_omp"),
                     "submit template (OMP)",

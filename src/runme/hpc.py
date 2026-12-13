@@ -147,16 +147,18 @@ def generate_jobscript(template, cmd, jobname, account, qos, mem, wall, partitio
     job_script = job_script.replace('<ACCOUNT>', account)
     job_script = job_script.replace('<CMD>', cmd)
 
-    if mem is None or mem == -1:
-        job_script = job_script.replace('#SBATCH --mem=<MEM>', "")
-    else:
-        job_script = job_script.replace('<MEM>', "{}".format(mem))
+    # Memory is written as a directive of its own, so it does not depend on the
+    # template carrying a "#SBATCH --mem=<MEM>" line (a project template without
+    # it used to drop -m silently). The placeholder line, if any, is removed.
+    lines = [line for line in job_script.split('\n') if line.strip() != '#SBATCH --mem=<MEM>']
+    directives = list(sbatch)
+    if mem is not None and str(mem) != "-1":
+        directives.insert(0, "--mem={}".format(mem))   # before --sbatch, which wins
 
-    if sbatch:
-        lines = job_script.split('\n')
+    if directives:
         last = max(i for i, line in enumerate(lines) if line.startswith('#SBATCH'))
-        lines[last + 1:last + 1] = ["#SBATCH {}".format(d) for d in sbatch]
-        job_script = '\n'.join(lines)
+        lines[last + 1:last + 1] = ["#SBATCH {}".format(d) for d in directives]
+    job_script = '\n'.join(lines)
 
     return job_script
 

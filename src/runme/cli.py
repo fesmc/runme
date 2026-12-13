@@ -170,7 +170,8 @@ def build_parser(hpc_config, info):
     parser.add_argument('--qos', type=str, metavar="QOS", default=None,
                         help='HPC quality of service (overrides queue alias)')
     parser.add_argument('-m', '--mem', type=str, metavar="MEM", default=None,
-                        help='HPC max memory per node (overrides queue alias)')
+                        help='Memory per node of the job, written as "#SBATCH --mem=MEM" (e.g. 32G; '
+                             'default: mem of the config, -1 = not set)')
     parser.add_argument('--omp', type=int, metavar="OMP", default=hpc_config["omp"],
                         help='Number of OpenMP threads (default = 1 implies no parallel computation)')
     parser.add_argument('--cpus', type=int, metavar="CPUS", default=None,
